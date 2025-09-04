@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "scripts": {
     "account": "hardhat run scripts/listAccount.ts",
+    "account:check-balance": "hardhat run scripts/checkBalance.ts --network holesky",
+    "account:check-balance-iopn": "hardhat run scripts/checkBalance.ts --network iopn",
+    "account:get-eth": "hardhat run scripts/getHoleskyEth.ts --network holesky",
+    "account:get-opn": "hardhat run scripts/getIopnTokens.ts --network iopn",
     "account:generate": "hardhat run scripts/generateAccount.ts",
     "account:import": "hardhat run scripts/importAccount.ts",
     "account:reveal-pk": "hardhat run scripts/revealPK.ts",
@@ -10,7 +14,8 @@
     "check-types": "tsc --noEmit --incremental",
     "clean": "hardhat clean",
     "compile": "hardhat compile",
-    "deploy": "ts-node scripts/runHardhatDeployWithPK.ts",
+    "fresh-deploy:iopn": "hardhat run scripts/freshDeployWithBalance.ts --network iopn",
+    "mint:nft": "hardhat run scripts/mintNFT.ts --network iopn",
     "flatten": "hardhat flatten",
     "fork": "MAINNET_FORKING_ENABLED=true hardhat node --network hardhat --no-deploy",
     "format": "prettier --write './**/*.(ts|sol)'",
@@ -19,6 +24,7 @@
     "lint": "eslint",
     "lint-staged": "eslint",
     "test": "REPORT_GAS=true hardhat test --network hardhat",
+    "test:iopn": "hardhat run scripts/testIopnConnection.ts --network iopn",
     "verify": "hardhat etherscan-verify"
   },
   "dependencies": {

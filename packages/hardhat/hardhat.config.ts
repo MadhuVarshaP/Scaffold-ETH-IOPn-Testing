@@ -37,11 +37,13 @@ const config: HardhatUserConfig = {
       },
     ],
   },
-  defaultNetwork: "localhost",
+  defaultNetwork: "iopn",
   namedAccounts: {
     deployer: {
       // By default, it will take the first Hardhat account as the deployer
       default: 0,
+      // For specific networks, you can specify which account to use
+      iopn: 0,
     },
   },
   networks: {
@@ -124,6 +126,19 @@ const config: HardhatUserConfig = {
     celoSepolia: {
       url: "https://forno.celo-sepolia.celo-testnet.org/",
       accounts: [deployerPrivateKey],
+    },
+    iopn: {
+      url: "https://val1.iopn.pectra.zeeve.net",
+      chainId: 984,
+      accounts: [process.env.__RUNTIME_DEPLOYER_PRIVATE_KEY!],
+      timeout: 180000, // 3 minutes
+      httpHeaders: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      // Gas settings for IOPN network
+      gas: "auto",
+      gasPrice: "auto",
     },
   },
   // Configuration for harhdat-verify plugin
